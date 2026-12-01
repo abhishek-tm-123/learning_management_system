@@ -25,6 +25,8 @@ from module_management.views import ModuleCreateView,ModuleRetrieveUpdateDeleteV
 
 from lesson_management.views import LessonCreateView,LessonRetrieveUpdateDeleteView
 
+from enrollment_management.views import EnrollmentListView,EnrollmentCreateView
+
 from rest_framework.authtoken.views import ObtainAuthToken
 
 urlpatterns = [
@@ -45,4 +47,7 @@ urlpatterns = [
     #student
     path('student/signup/',StudentSignUpView.as_view()),
     path('student/profile/',StudentProfileRetrieveUpdateView.as_view()),
+    #enrollment
+    path('enrollments/',EnrollmentListView.as_view()),
+    path('course/<int:pk>/enrollment/',EnrollmentCreateView.as_view()),
 ]
